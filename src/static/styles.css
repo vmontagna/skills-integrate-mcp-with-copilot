@@ -35,6 +35,34 @@ main {
   justify-content: center;
 }
 
+#auth-container {
+  max-width: 500px;
+  flex-basis: 100%;
+}
+
+.auth-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.secondary-btn {
+  background-color: #5f6368;
+}
+
+.secondary-btn:hover {
+  background-color: #3c4043;
+}
+
+.auth-status {
+  margin-top: 15px;
+  color: #555;
+}
+
+.error-text {
+  color: #c62828;
+}
+
 @media (min-width: 768px) {
   main {
     grid-template-columns: 2fr 1fr;
@@ -111,18 +139,18 @@ section h3 {
 }
 
 .delete-btn {
-  background: none;
-  border: none;
-  color: #c62828;
+  background-color: #c62828;
+  border: 0;
   cursor: pointer;
-  font-size: 14px;
-  padding: 2px 5px;
+  color: white;
+  font-size: 13px;
+  padding: 5px 8px;
   transition: all 0.2s;
   border-radius: 3px;
 }
 
 .delete-btn:hover {
-  background-color: #ffebee;
+  background-color: #8e0000;
 }
 
 .participants-section p {
