@@ -5,7 +5,13 @@ A super simple FastAPI application that allows students to view and sign up for 
 ## Features
 
 - View all available extracurricular activities
-- Sign up for activities
+- Create a student account and sign in
+- Sign up for activities as the authenticated student
+- Unregister only the authenticated student, or manage an owned activity as an organizer
+
+Authentication is currently in memory. To bootstrap privileged local accounts, set
+`ORGANIZER_PASSWORD` and/or `ADMIN_PASSWORD` before starting the server. Optional email
+overrides are available through `ORGANIZER_EMAIL` and `ADMIN_EMAIL`.
 
 ## Getting Started
 
@@ -30,7 +36,12 @@ A super simple FastAPI application that allows students to view and sign up for 
 | Method | Endpoint                                                          | Description                                                         |
 | ------ | ----------------------------------------------------------------- | ------------------------------------------------------------------- |
 | GET    | `/activities`                                                     | Get all activities with their details and current participant count |
-| POST   | `/activities/{activity_name}/signup?email=student@mergington.edu` | Sign up for an activity                                             |
+| POST   | `/auth/register`                                                   | Create a student account                                            |
+| POST   | `/auth/login`                                                      | Sign in and receive a bearer token                                  |
+| GET    | `/auth/me`                                                         | Get the current authenticated user                                  |
+| PATCH  | `/auth/users/{email}/role`                                         | Admin-only role management                                          |
+| POST   | `/activities/{activity_name}/signup`                              | Sign up the authenticated student                                   |
+| DELETE | `/activities/{activity_name}/unregister`                          | Unregister the authenticated student                               |
 
 ## Data Model
 
